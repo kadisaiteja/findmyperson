@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindMyPerson - OSINT Google Dorks Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-icon">&#128269;</span>
+      <h1>FindMyPerson</h1>
+    </div>
+    <p class="tagline">OSINT Google Dorks Engine &mdash; Surface public info across the web</p>
+
+    <!-- Mode Switcher -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="person">
+        &#128100; Person OSINT
+      </button>
+      <button class="mode-tab" data-mode="domain">
+        &#127758; Domain / theHarvester
+      </button>
+      <button class="mode-tab" data-mode="sherlock">
+        &#128373; Sherlock — Username Hunt
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══════════════ PERSON OSINT PANEL ══════════════ -->
+    <section class="search-panel" id="personPanel">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fullName">Full Name <span class="required">*</span></label>
+          <input type="text" id="fullName" placeholder='e.g. "John Doe"' />
+        </div>
+        <div class="form-group">
+          <label for="username">Username / Handle</label>
+          <input type="text" id="username" placeholder="e.g. johndoe99" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="text" id="email" placeholder="e.g. john@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="text" id="phone" placeholder="e.g. +1 555-0100" />
+        </div>
+        <div class="form-group">
+          <label for="location">City / Country</label>
+          <input type="text" id="location" placeholder="e.g. New York" />
+        </div>
+        <div class="form-group">
+          <label for="company">Company / School</label>
+          <input type="text" id="company" placeholder="e.g. Google" />
+        </div>
+      </div>
+
+      <div class="category-filter">
+        <span class="filter-label">Categories:</span>
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="social">Social Media</button>
+        <button class="filter-btn" data-cat="professional">Professional</button>
+        <button class="filter-btn" data-cat="contact">Contact Info</button>
+        <button class="filter-btn" data-cat="records">Public Records</button>
+        <button class="filter-btn" data-cat="media">Images &amp; Media</button>
+        <button class="filter-btn" data-cat="news">News &amp; Forums</button>
+        <button class="filter-btn" data-cat="documents">Documents</button>
+      </div>
+
+      <div class="action-row">
+        <button id="searchBtn" class="btn-primary">&#128269; Generate Dork Queries</button>
+        <button id="clearBtn" class="btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <!-- ══════════════ DOMAIN / theHarvester PANEL ══════════════ -->
+    <section class="search-panel hidden" id="domainPanel">
+
+      <div class="harvester-brand">
+        <span class="harvester-icon">&#9881;</span>
+        <div>
+          <h2 class="harvester-title">theHarvester Mode</h2>
+          <p class="harvester-desc">Gather emails, subdomains, employees, hosts &amp; sensitive files from a target domain using Google dorks — browser-native, no install required.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group form-group--wide">
+          <label for="hDomain">Target Domain <span class="required">*</span></label>
+          <input type="text" id="hDomain" placeholder="e.g. example.com" />
+        </div>
+        <div class="form-group">
+          <label for="hCompany">Company / Org Name</label>
+          <input type="text" id="hCompany" placeholder="e.g. Example Inc." />
+        </div>
+        <div class="form-group">
+          <label for="hKeyword">Extra Keyword</label>
+          <input type="text" id="hKeyword" placeholder="e.g. CEO, engineer, invoice" />
+        </div>
+      </div>
+
+      <div class="category-filter" id="harvesterFilter">
+        <span class="filter-label">Source Groups:</span>
+        <button class="filter-btn active" data-hcat="all">All</button>
+        <button class="filter-btn" data-hcat="emails">&#9993; Emails</button>
+        <button class="filter-btn" data-hcat="subdomains">&#127760; Subdomains</button>
+        <button class="filter-btn" data-hcat="employees">&#128101; Employees</button>
+        <button class="filter-btn" data-hcat="sensitive">&#128274; Sensitive Files</button>
+        <button class="filter-btn" data-hcat="admin">&#128187; Admin &amp; Login</button>
+        <button class="filter-btn" data-hcat="recon">&#128225; Tech Recon</button>
+        <button class="filter-btn" data-hcat="social">&#128241; Brand Social</button>
+      </div>
+
+      <div class="action-row">
+        <button id="hSearchBtn" class="btn-primary btn-harvester">&#9881; Run theHarvester Dorks</button>
+        <button id="hClearBtn" class="btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <!-- ══════════════ SHERLOCK PANEL ══════════════ -->
+    <section class="search-panel hidden" id="sherlockPanel">
+
+      <div class="sherlock-brand">
+        <span class="sherlock-icon">&#128373;</span>
+        <div>
+          <h2 class="sherlock-title">Sherlock — Username Hunt</h2>
+          <p class="sherlock-desc">
+            Enter any username to instantly generate direct profile links across
+            <strong>150+ platforms</strong> — social media, gaming, dev, music, forums and more.
+            Click <em>Visit</em> on each to check if the account exists, and mark it Found or Not Found.
+          </p>
+        </div>
+      </div>
+
+      <div class="sh-input-row">
+        <div class="form-group sh-main-input">
+          <label for="shUsername">Target Username <span class="required">*</span></label>
+          <input type="text" id="shUsername" placeholder="e.g. johndoe99" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="sh-variations-wrap">
+          <label class="sh-var-label">Auto Variations</label>
+          <div class="sh-toggle-row">
+            <label class="sh-toggle"><input type="checkbox" id="shVarDot" /> dot (john.doe)</label>
+            <label class="sh-toggle"><input type="checkbox" id="shVarUnderscore" /> underscore (john_doe)</label>
+            <label class="sh-toggle"><input type="checkbox" id="shVarNumbers" /> +numbers (johndoe99)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variations preview strip -->
+      <div class="sh-var-chips hidden" id="shVarChips"></div>
+
+      <div class="category-filter" id="sherlockFilter">
+        <span class="filter-label">Platforms:</span>
+        <button class="filter-btn active" data-shcat="all">All</button>
+        <button class="filter-btn" data-shcat="social">&#128241; Social</button>
+        <button class="filter-btn" data-shcat="dev">&#128187; Dev &amp; Tech</button>
+        <button class="filter-btn" data-shcat="gaming">&#127918; Gaming</button>
+        <button class="filter-btn" data-shcat="creative">&#127912; Creative</button>
+        <button class="filter-btn" data-shcat="forums">&#128172; Forums</button>
+        <button class="filter-btn" data-shcat="blogs">&#128221; Blogs</button>
+        <button class="filter-btn" data-shcat="shopping">&#128722; Commerce</button>
+        <button class="filter-btn" data-shcat="identity">&#128279; Identity</button>
+      </div>
+
+      <div class="action-row">
+        <button id="shSearchBtn" class="btn-primary btn-sherlock">&#128373; Hunt Username</button>
+        <button id="shClearBtn" class="btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <!-- ══════════════ RESULTS (shared) ══════════════ -->
+    <section id="resultsSection" class="results-section hidden">
+      <div class="results-header">
+        <div class="results-meta">
+          <span id="queryCount" class="query-count"></span>
+          <span id="activeTarget" class="active-target"></span>
+        </div>
+        <div class="bulk-actions">
+          <button id="openAllBtn"   class="btn-ghost">&#128279; Open All in Tabs</button>
+          <button id="copyAllBtn"   class="btn-ghost">&#128203; Copy All Links</button>
+          <button id="expandAllBtn" class="btn-ghost">&#9660; Expand All</button>
+        </div>
+      </div>
+
+      <!-- Sherlock live stats bar (sherlock mode only) -->
+      <div id="shStatsBar" class="sh-stats-bar hidden">
+        <div class="sh-stat"><span id="shTotalCount">0</span><span class="sh-stat-label">Platforms</span></div>
+        <div class="sh-stat sh-stat-found"><span id="shFoundCount">0</span><span class="sh-stat-label">Found</span></div>
+        <div class="sh-stat sh-stat-not"><span id="shNotCount">0</span><span class="sh-stat-label">Not Found</span></div>
+        <div class="sh-stat sh-stat-unk"><span id="shUnkCount">0</span><span class="sh-stat-label">Unchecked</span></div>
+        <button class="btn-ghost sh-open-found hidden" id="shOpenFoundBtn">&#128279; Open All Found</button>
+      </div>
+
+      <div id="resultsContainer"></div>
+
+      <!-- External Tools Panel (visible in Domain mode only) -->
+      <div id="extToolsPanel" class="ext-tools-panel hidden">
+        <h3 class="ext-tools-title">&#128279; External OSINT Tools — <span id="extDomainLabel"></span></h3>
+        <p class="ext-tools-sub">Click to open these specialized tools directly for your target domain</p>
+        <div id="extToolsGrid" class="ext-tools-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>For authorized OSINT research, journalism, and security investigations only. Use responsibly and in accordance with applicable laws.</p>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
